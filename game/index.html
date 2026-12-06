@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordmine — dig words out of seven letters</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="hud">
+    <div class="brand">⛏ WORDMINE</div>
+    <div class="round" id="round">ROUND 1 / 3</div>
+    <div class="timer"><div class="timer-fill" id="timer-fill"></div><span id="timer-text">75s</span></div>
+    <div class="score" id="score">0 pts</div>
+    <div class="best" id="best">BEST 0</div>
+  </header>
+
+  <main class="board">
+    <section class="vein-panel">
+      <div class="panel-label">THE VEIN — SEVEN LETTERS</div>
+      <div class="tiles" id="tiles"></div>
+      <p class="spark-note" id="spark-note"></p>
+      <div class="draft-row">
+        <div class="draft empty" id="draft">type or tap letters…</div>
+        <button type="button" class="mine-button" id="mine-button">MINE IT ⛏</button>
+      </div>
+      <p class="message info" id="message">Welcome to the mine.</p>
+      <p class="help-line">Type letters or tap tiles · Enter mines the word · P pauses · each letter once per word</p>
+    </section>
+
+    <aside class="found-panel">
+      <div class="panel-label">MINED WORDS</div>
+      <div class="found-count" id="found-count">0 mined · 0 pts this round</div>
+      <ul class="found-list" id="found-list"></ul>
+      <p class="lode-hint" id="lode-hint">⛏ Motherlode still hidden: one 7-letter word uses every letter.</p>
+    </aside>
+  </main>
+
+  <div class="overlay" id="title-overlay">
+    <div class="overlay-panel title-panel">
+      <h1>⛏ WORDMINE</h1>
+      <p class="tagline">Seven letters. One vein. Dig out every word you can.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li>Each round opens a new <b>vein</b> of 7 letters and gives you <b>75 seconds</b>.</li>
+          <li>Type or tap tiles to spell a word of <b>3 letters or more</b>, using each letter at most once, then press <b>Enter</b> or <b>MINE IT</b>.</li>
+          <li>A mined word scores its <b>length squared</b> — 3 letters pay 9, 7 letters pay 49.</li>
+          <li>Chain words without a miss to build a <b>combo</b>: +5 per step, up to +25.</li>
+          <li>Three rounds. The best total wins the day.</li>
+        </ol>
+        <h2>THE TWIST</h2>
+        <p>One letter in every vein glows <b class="gold">gold</b> — the <b>spark letter</b>. Any word that uses it scores <b>double</b>. And one 7-letter word uses <b>every</b> letter in the vein: the <b>motherlode</b>, worth a flat <b>+100</b>. Hunt it.</p>
+        <h2>CONTROLS</h2>
+        <p>Keyboard: type letters, <b>Backspace</b> undoes, <b>Enter</b> mines, <b>P</b> pauses. Mouse: tap tiles to spell, click MINE IT.</p>
+      </div>
+      <button type="button" class="big-button" id="start-button">START MINING</button>
+      <p class="title-best" id="title-best">No score yet — be the first to strike gold.</p>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="round-overlay">
+    <div class="overlay-panel">
+      <h1 id="round-title">ROUND 1 DONE</h1>
+      <p class="round-stats" id="round-stats"></p>
+      <button type="button" class="big-button" id="next-button">NEXT VEIN →</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="over-overlay">
+    <div class="overlay-panel">
+      <h1>THE MINE IS PLAYED OUT</h1>
+      <p class="over-score" id="over-score">0 pts</p>
+      <div class="over-stats" id="over-stats"></div>
+      <button type="button" class="big-button" id="again-button">DIG AGAIN</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="pause-overlay">
+    <div class="overlay-panel">
+      <h1>PAUSED</h1>
+      <p>Press P or Enter to keep digging.</p>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
